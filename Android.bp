@@ -12,9 +12,12 @@ android_app {
     privileged: true,
     system_ext_specific: true,
     static_libs: [
+        "SettingsLibSliderPreference",
+        "androidx.appcompat_appcompat",
         "androidx.core_core",
         "androidx.preference_preference",
         "org.lineageos.settings.resources",
         "vendor.xiaomi.hardware.displayfeature_aidl-V2-java",
+        "vendor.xiaomi.hw.touchfeature-V1-java",
     ],
 }

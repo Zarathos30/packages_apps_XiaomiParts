@@ -35,6 +35,50 @@
             android:permission="ColorService">
         </service>
 
+        <!-- Game mode -->
+        <activity
+            android:name=".gamemode.ui.GameModeActivity"
+            android:exported="true"
+            android:label="@string/game_mode_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.apps" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/game_mode_settings_summary" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_game_mode" />
+        </activity>
+
+        <activity
+            android:name=".gamemode.ui.GameAppActivity"
+            android:exported="false"
+            android:label="@string/game_mode_title" />
+
+        <activity
+            android:name=".gamemode.ui.AppPickerActivity"
+            android:exported="false"
+            android:label="@string/game_mode_add_apps" />
+
+        <activity
+            android:name=".gamemode.ui.TouchDiagnosticsActivity"
+            android:exported="false"
+            android:label="@string/touch_diagnostics_title" />
+
+        <activity
+            android:name=".gamemode.ui.TouchTestActivity"
+            android:exported="false"
+            android:label="@string/touch_test_title"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <service
+            android:name=".gamemode.GameModeService"
+            android:exported="false" />
+
     </application>
 </manifest>
 

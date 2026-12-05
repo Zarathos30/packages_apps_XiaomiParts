@@ -6,4 +6,71 @@
 <resources>
     <!-- App Name -->
     <string name="app_name">Xiaomi Parts</string>
+
+    <!-- Game mode -->
+    <string name="game_mode_title">Game mode</string>
+    <string name="game_mode_settings_summary">Faster, tunable touch for games</string>
+    <string name="game_mode_intro">While one of these apps is open, the touchscreen switches to its game profile: a higher report rate plus the touch response you pick. Everything goes back to normal when you leave the app.</string>
+    <string name="game_mode_hal_unavailable_title">Touch controller service isn\'t running</string>
+    <string name="game_mode_hal_unavailable_summary">Game mode can\'t change touch settings until it\'s available. Tap to check again.</string>
+    <string name="game_mode_apps_category">Apps</string>
+    <string name="game_mode_no_apps">No games found. Add the apps you play.</string>
+    <string name="game_mode_add_apps">Add apps</string>
+    <string name="game_mode_tools_category">Tools</string>
+    <string name="game_mode_off">Off</string>
+    <string name="game_mode_480hz_short">480 Hz</string>
+    <string name="game_mode_summary_separator">" · "</string>
+
+    <!-- Game mode: per-app -->
+    <string name="game_mode_detected_game">Detected as a game</string>
+    <string name="game_mode_added_manually">Added manually</string>
+    <string name="game_mode_use">Use game mode</string>
+    <string name="game_mode_480hz_title">480 Hz touch reporting</string>
+    <string name="game_mode_480hz_summary">Report touches at 480 Hz instead of 240 Hz. Uses a bit more power.</string>
+    <string name="game_mode_response_category">Touch response</string>
+    <string name="game_mode_response_standard">Standard</string>
+    <string name="game_mode_response_standard_summary">Touch controller defaults</string>
+    <string name="game_mode_response_preset_1">Preset 1</string>
+    <string name="game_mode_response_preset_2">Preset 2</string>
+    <string name="game_mode_response_preset_3">Preset 3</string>
+    <string name="game_mode_response_preset_summary">Built-in Xiaomi tuning, level %1$d</string>
+    <string name="game_mode_response_custom">Custom</string>
+    <string name="game_mode_response_custom_summary">Set each value yourself</string>
+    <string name="game_mode_custom_category">Custom tuning</string>
+    <string name="game_mode_custom_reset">Reset to defaults</string>
+    <string name="game_mode_tune_aim">Aim sensitivity</string>
+    <string name="game_mode_tune_aim_summary">Response to small finger movements. Default 2</string>
+    <string name="game_mode_tune_tap">Tap stability</string>
+    <string name="game_mode_tune_tap_summary">How steady repeated taps register. Default 2</string>
+    <string name="game_mode_tune_tolerance">Jitter tolerance</string>
+    <string name="game_mode_tune_tolerance_summary">Filtering of small, unintended movement. Default 2</string>
+    <string name="game_mode_tune_up">Touch-up threshold</string>
+    <string name="game_mode_tune_up_summary">When a lifted finger counts as released. Default 3</string>
+    <string name="game_mode_tune_edge">Edge rejection</string>
+    <string name="game_mode_tune_edge_summary">Ignores touches from palms or grips along the edges. Default 2</string>
+    <string name="game_mode_remove_app">Remove from list</string>
+    <string name="game_mode_remove_message">Remove %1$s and its game mode settings?</string>
+    <string name="game_mode_remove_confirm">Remove</string>
+
+    <!-- Game mode: app picker -->
+    <string name="game_mode_search_apps">Search apps</string>
+    <string name="game_mode_loading_apps">Loading apps…</string>
+
+    <!-- Touch test -->
+    <string name="touch_test_title">Touch sampling test</string>
+    <string name="touch_test_summary">Measure the touch report rate with and without game mode</string>
+    <string name="touch_test_rate_label">REPORT RATE</string>
+    <string name="touch_test_stats">Peak %1$d Hz   ·   1 s average %2$d Hz</string>
+    <string name="touch_test_hint_idle">Touch and drag anywhere to measure</string>
+    <string name="touch_test_hint_tracking">Keep dragging…</string>
+    <string name="touch_test_game_mode">Game mode</string>
+    <string name="touch_test_480hz">480 Hz reporting</string>
+
+    <!-- Touch diagnostics -->
+    <string name="touch_diagnostics_title">Touch controller values</string>
+    <string name="touch_diagnostics_summary">What the touch controller currently reports for each mode</string>
+    <string name="touch_diagnostics_refresh">Refresh</string>
+    <string name="touch_diagnostics_modes_category">Modes</string>
+    <string name="touch_diagnostics_querying">Reading…</string>
+    <string name="touch_diagnostics_row">Current %1$s · default %2$s · range %3$s–%4$s · values %5$s</string>
 </resources>
