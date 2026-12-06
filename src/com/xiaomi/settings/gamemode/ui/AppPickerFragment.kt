@@ -70,7 +70,7 @@ class AppPickerFragment : SettingsBasePreferenceFragment() {
                         override fun onQueryTextSubmit(text: String?) = true
 
                         override fun onQueryTextChange(text: String?): Boolean {
-                            query = text.orEmpty().trim()
+                            this@AppPickerFragment.query = text.orEmpty().trim()
                             applyFilter()
                             return true
                         }
