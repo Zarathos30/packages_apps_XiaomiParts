@@ -35,6 +35,22 @@
             android:permission="ColorService">
         </service>
 
+        <!-- Charge limit -->
+        <activity
+            android:name=".charge.ChargeLimitActivity"
+            android:exported="true"
+            android:label="@string/charge_limit_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/charge_limit_summary" />
+        </activity>
+
         <!-- Game mode -->
         <activity
             android:name=".gamemode.ui.GameModeActivity"

@@ -7,6 +7,12 @@
     <!-- App Name -->
     <string name="app_name">Xiaomi Parts</string>
 
+    <!-- Charge limit -->
+    <string name="charge_limit_title">Charge limit</string>
+    <string name="charge_limit_summary">Stop charging at 80% to protect the battery</string>
+    <string name="charge_limit_intro">While plugged in, charging stops at 80% and resumes below 75%. The phone keeps running from the charger in between.</string>
+    <string name="charge_limit_switch_summary">Limit charging to 80%</string>
+
     <!-- Game mode -->
     <string name="game_mode_title">Game mode</string>
     <string name="game_mode_settings_summary">Faster, tunable touch for games</string>

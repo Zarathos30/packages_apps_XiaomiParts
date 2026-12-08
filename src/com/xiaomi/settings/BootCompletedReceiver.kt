@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.xiaomi.settings.charge.ChargeLimit
 import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.gamemode.GameModeService
 
@@ -26,6 +27,9 @@ class BootCompletedReceiver : BroadcastReceiver() {
     }
 
     private fun onLockedBootCompleted(context: Context) {
+        // Charge limit
+        ChargeLimit.apply(context)
+
         // Display
         ColorService.startService(context)
 

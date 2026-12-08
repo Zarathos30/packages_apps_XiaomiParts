@@ -1,0 +1,1 @@
+genfscon sysfs /devices/platform/soc/soc:smart_charge/smart_chg u:object_r:sysfs_smart_charge:s0
