@@ -5,5 +5,5 @@
 
 on boot
     # Charge limit
-    chown system system /sys/devices/platform/soc/soc:smart_charge/smart_night
-    chmod 0664 /sys/devices/platform/soc/soc:smart_charge/smart_night
+    chown system system /sys/devices/platform/soc/soc:smart_charge/smart_chg
+    chmod 0664 /sys/devices/platform/soc/soc:smart_charge/smart_chg

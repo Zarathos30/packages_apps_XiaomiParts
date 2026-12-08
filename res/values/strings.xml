@@ -9,9 +9,11 @@
 
     <!-- Charge limit -->
     <string name="charge_limit_title">Charge limit</string>
-    <string name="charge_limit_summary">Stop charging at 80% to protect the battery</string>
-    <string name="charge_limit_intro">While plugged in, charging stops at 80% and resumes below 75%. The phone keeps running from the charger in between.</string>
-    <string name="charge_limit_switch_summary">Limit charging to 80%</string>
+    <string name="charge_limit_summary">Stop charging early to protect the battery</string>
+    <string name="charge_limit_intro" formatted="false">While plugged in, charging stops at the limit and resumes 5% below it. The phone keeps running from the charger in between.</string>
+    <string name="charge_limit_switch_title">Use charge limit</string>
+    <string name="charge_limit_level_title">Limit</string>
+    <string name="charge_limit_level_summary">Stop at %1$d%%, resume at %2$d%%</string>
 
     <!-- Game mode -->
     <string name="game_mode_title">Game mode</string>
