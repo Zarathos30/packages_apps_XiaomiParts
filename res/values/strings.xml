@@ -28,6 +28,8 @@
     <string name="game_mode_off">Off</string>
     <string name="game_mode_480hz_short">480 Hz</string>
     <string name="game_mode_summary_separator">" · "</string>
+    <string name="game_mode_bypass_title">Bypass charging</string>
+    <string name="game_mode_bypass_summary" formatted="false">While a game is open and plugged in, the battery stops charging and the phone runs from the charger. Below 20%, it charges to 20% first</string>
 
     <!-- Game mode: per-app -->
     <string name="game_mode_detected_game">Detected as a game</string>

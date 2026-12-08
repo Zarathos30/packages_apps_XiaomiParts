@@ -101,6 +101,10 @@ class GameModeStore(context: Context) {
 
     fun isEnabled(pkg: String) = prefs.getBoolean(enabledKey(pkg), false)
 
+    var bypassCharging: Boolean
+        get() = prefs.getBoolean(KEY_BYPASS, false)
+        set(value) = prefs.edit().putBoolean(KEY_BYPASS, value).apply()
+
     fun setEnabled(pkg: String, enabled: Boolean) =
         prefs.edit().putBoolean(enabledKey(pkg), enabled).apply()
 
@@ -137,6 +141,7 @@ class GameModeStore(context: Context) {
         const val DEFAULT_SUPER_REPORT = true
 
         private const val KEY_ADDED = "added_packages"
+        const val KEY_BYPASS = "bypass_charging"
 
         fun enabledKey(pkg: String) = "enabled:$pkg"
 

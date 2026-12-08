@@ -9,10 +9,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
+import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.PrimarySwitchPreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
 import com.android.settingslib.widget.TopIntroPreference
 import com.xiaomi.settings.R
+import com.xiaomi.settings.charge.ChargeLimit
 import com.xiaomi.settings.gamemode.AppEntry
 import com.xiaomi.settings.gamemode.GameApps
 import com.xiaomi.settings.gamemode.GameModeStore
@@ -50,6 +52,20 @@ class GameModeFragment : SettingsBasePreferenceFragment() {
                 }
             }
         screen.addPreference(statusPref)
+
+        screen.addPreference(
+            SwitchPreferenceCompat(context).apply {
+                isPersistent = false
+                title = getString(R.string.game_mode_bypass_title)
+                summary = getString(R.string.game_mode_bypass_summary)
+                isEnabled = ChargeLimit.isSupported()
+                isChecked = store.bypassCharging
+                setOnPreferenceChangeListener { _, value ->
+                    store.bypassCharging = value as Boolean
+                    true
+                }
+            }
+        )
 
         appsCategory =
             PreferenceCategory(context).apply { title = getString(R.string.game_mode_apps_category) }

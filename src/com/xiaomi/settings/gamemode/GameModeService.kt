@@ -20,6 +20,7 @@ import android.os.IBinder
 import android.os.UserHandle
 import android.util.Log
 import android.view.Display
+import com.xiaomi.settings.charge.ChargeLimit
 import com.xiaomi.settings.touch.TouchFeatureWrapper
 import com.xiaomi.settings.touch.TouchMode
 
@@ -38,6 +39,7 @@ class GameModeService : Service() {
     private var paused = false
     private var savedState: Map<Int, Int> = emptyMap()
     private var lastRotation = -1
+    private var bypassHeld = false
 
     private val taskListener =
         object : TaskStackListener() {
@@ -50,6 +52,7 @@ class GameModeService : Service() {
         SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             handler.post {
                 val pkg = activePkg ?: return@post
+                if (key == GameModeStore.KEY_BYPASS) updateBypass()
                 if (GameModeStore.packageOf(key) == pkg) evaluate(reapply = true)
             }
         }
@@ -62,6 +65,14 @@ class GameModeService : Service() {
 
             override fun onDisplayChanged(displayId: Int) {
                 if (displayId == Display.DEFAULT_DISPLAY) updateOrientation(force = false)
+            }
+        }
+
+    /** Plugging in mid-game holds the level the battery is at now, not the one at game start. */
+    private val powerReceiver =
+        object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                handler.post { if (bypassHeld) ChargeLimit.hold(this@GameModeService) }
             }
         }
 
@@ -85,10 +96,15 @@ class GameModeService : Service() {
         }
         store.prefs.registerOnSharedPreferenceChangeListener(prefsListener)
         registerReceiver(screenOnReceiver, IntentFilter(Intent.ACTION_SCREEN_ON), null, handler)
+        registerReceiver(powerReceiver, IntentFilter(Intent.ACTION_POWER_CONNECTED), null, handler)
         runCatching { ActivityTaskManager.getService().registerTaskStackListener(taskListener) }
             .onFailure { e -> Log.e(TAG, "failed to register task stack listener", e) }
 
-        handler.post { evaluate() }
+        // Drop a bypass hold left behind if the service died mid-game.
+        handler.post {
+            ChargeLimit.apply(this)
+            evaluate()
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -110,6 +126,7 @@ class GameModeService : Service() {
     override fun onDestroy() {
         runCatching { ActivityTaskManager.getService().unregisterTaskStackListener(taskListener) }
         unregisterReceiver(screenOnReceiver)
+        unregisterReceiver(powerReceiver)
         store.prefs.unregisterOnSharedPreferenceChangeListener(prefsListener)
         TouchFeatureWrapper.onServiceDied = null
         handler.post {
@@ -143,6 +160,7 @@ class GameModeService : Service() {
         TouchFeatureWrapper.setModeValue(TouchMode.GAME_MODE, 1)
         displayManager.registerDisplayListener(displayListener, handler)
         updateOrientation(force = true)
+        updateBypass()
     }
 
     private fun apply(pkg: String) {
@@ -166,6 +184,16 @@ class GameModeService : Service() {
         savedState = emptyMap()
         activePkg = null
         lastRotation = -1
+        updateBypass()
+    }
+
+    /** Holds the battery level while a game is active and bypass charging is on. */
+    private fun updateBypass() {
+        val want = activePkg != null && store.bypassCharging
+        if (want == bypassHeld) return
+        Log.i(TAG, "bypass charging ${if (want) "on" else "off"}")
+        bypassHeld = want
+        if (want) ChargeLimit.hold(this) else ChargeLimit.apply(this)
     }
 
     /** Current values of everything [apply] touches, so they can be put back afterwards. */
