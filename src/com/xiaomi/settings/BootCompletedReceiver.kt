@@ -8,7 +8,10 @@ package com.xiaomi.settings
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.hardware.display.DisplayManager
 import android.util.Log
+import android.view.Display
+import android.view.Display.HdrCapabilities
 import com.xiaomi.settings.charge.ChargeLimit
 import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.gamemode.GameModeService
@@ -32,6 +35,17 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // Display
         ColorService.startService(context)
+
+        // The stock display HAL doesn't report Dolby Vision, MIUI adds it in its own SurfaceFlinger
+        context.getSystemService(DisplayManager::class.java).overrideHdrTypes(
+            Display.DEFAULT_DISPLAY,
+            intArrayOf(
+                HdrCapabilities.HDR_TYPE_DOLBY_VISION,
+                HdrCapabilities.HDR_TYPE_HDR10,
+                HdrCapabilities.HDR_TYPE_HLG,
+                HdrCapabilities.HDR_TYPE_HDR10_PLUS,
+            ),
+        )
 
         // Game mode
         GameModeService.startService(context)
