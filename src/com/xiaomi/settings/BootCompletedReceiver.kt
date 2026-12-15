@@ -32,11 +32,10 @@ class BootCompletedReceiver : BroadcastReceiver() {
         // Charge limit
         ChargeLimit.apply(context)
 
-        // The stock display HAL doesn't report Dolby Vision, MIUI adds it in its own SurfaceFlinger
+        // Dolby Vision is left out: the display stack built from source doesn't load libdolbyclstc
         context.getSystemService(DisplayManager::class.java).overrideHdrTypes(
             Display.DEFAULT_DISPLAY,
             intArrayOf(
-                HdrCapabilities.HDR_TYPE_DOLBY_VISION,
                 HdrCapabilities.HDR_TYPE_HDR10,
                 HdrCapabilities.HDR_TYPE_HLG,
                 HdrCapabilities.HDR_TYPE_HDR10_PLUS,
