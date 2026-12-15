@@ -31,11 +31,6 @@
             </intent-filter>
         </receiver>
 
-        <service
-            android:name=".display.ColorService"
-            android:permission="ColorService">
-        </service>
-
         <!-- Charge limit -->
         <activity
             android:name=".charge.ChargeLimitActivity"

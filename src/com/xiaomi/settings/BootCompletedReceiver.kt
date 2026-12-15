@@ -13,7 +13,6 @@ import android.util.Log
 import android.view.Display
 import android.view.Display.HdrCapabilities
 import com.xiaomi.settings.charge.ChargeLimit
-import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.gamemode.GameModeService
 
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -32,9 +31,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
     private fun onLockedBootCompleted(context: Context) {
         // Charge limit
         ChargeLimit.apply(context)
-
-        // Display
-        ColorService.startService(context)
 
         // The stock display HAL doesn't report Dolby Vision, MIUI adds it in its own SurfaceFlinger
         context.getSystemService(DisplayManager::class.java).overrideHdrTypes(
