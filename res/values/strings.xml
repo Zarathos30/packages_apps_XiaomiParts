@@ -15,6 +15,16 @@
     <string name="charge_limit_level_title">Limit</string>
     <string name="charge_limit_level_summary">Stop at %1$d%%, resume at %2$d%%</string>
 
+    <!-- FastCharge -->
+    <string name="fast_charge_title">FastCharge</string>
+    <string name="fast_charge_summary">Configure wired charging speed for your device</string>
+    <string name="fast_charge_mode_title">Wired Charging Mode</string>
+    <string name="fast_charge_mode_summary">Select charging speed: Slow reduces heat, Super Fast charges quickly</string>
+    <string name="fast_charge_mode_not_supported">Wired Charging Mode is currently not supported by the kernel</string>
+    <string name="fast_charge_none">Slow</string>
+    <string name="fast_charge_fast_charge">Fast</string>
+    <string name="fast_charge_super_fast_charge">Super Fast</string>
+
     <!-- Game mode -->
     <string name="game_mode_title">Game mode</string>
     <string name="game_mode_settings_summary">Faster, tunable touch for games</string>

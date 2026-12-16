@@ -7,7 +7,10 @@ android_app {
     name: "XiaomiParts",
     certificate: "platform",
     defaults: ["SettingsLibDefaults"],
-    srcs: ["src/**/*.kt"],
+    srcs: [
+        "src/**/*.kt",
+        ":XiaomiPartsFastChargeConfig",
+    ],
     platform_apis: true,
     privileged: true,
     system_ext_specific: true,
@@ -20,6 +23,34 @@ android_app {
         "org.lineageos.settings.resources",
         "vendor.xiaomi.hw.touchfeature-V1-java",
     ],
+}
+
+genrule {
+    name: "XiaomiPartsFastChargeConfig",
+    out: ["FastChargeConfig.kt"],
+    cmd: "(echo 'package com.xiaomi.settings.charge';" +
+        " echo 'internal object FastChargeConfig {';" +
+        " echo '    const val NODE = \"" +
+        select(soong_config_variable("xiaomi_parts", "fast_charge_node"), {
+            any @ value: value,
+            default: "",
+        }) + "\"';" +
+        " echo '    const val VALUE_NONE = \"" +
+        select(soong_config_variable("xiaomi_parts", "fast_charge_value_none"), {
+            any @ value: value,
+            default: "",
+        }) + "\"';" +
+        " echo '    const val VALUE_FAST_CHARGE = \"" +
+        select(soong_config_variable("xiaomi_parts", "fast_charge_value_fast_charge"), {
+            any @ value: value,
+            default: "",
+        }) + "\"';" +
+        " echo '    const val VALUE_SUPER_FAST_CHARGE = \"" +
+        select(soong_config_variable("xiaomi_parts", "fast_charge_value_super_fast_charge"), {
+            any @ value: value,
+            default: "",
+        }) + "\"';" +
+        " echo '}') > $(out)",
 }
 
 prebuilt_etc {
