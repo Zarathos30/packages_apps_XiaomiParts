@@ -5,7 +5,9 @@
 
 package com.xiaomi.settings.charge
 
+import android.content.ComponentName
 import android.content.Context
+import android.service.quicksettings.TileService
 import android.util.Log
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.R
@@ -39,6 +41,20 @@ object FastCharge {
             "super_fast_charge" to R.string.fast_charge_super_fast_charge,
         )
 
+    val summaries =
+        mapOf(
+            "none" to R.string.fast_charge_none_summary,
+            "fast_charge" to R.string.fast_charge_fast_charge_summary,
+            "super_fast_charge" to R.string.fast_charge_super_fast_charge_summary,
+        )
+
+    val icons =
+        mapOf(
+            "none" to R.drawable.ic_fast_charge_slow,
+            "fast_charge" to R.drawable.ic_fast_charge_fast,
+            "super_fast_charge" to R.drawable.ic_fast_charge_super_fast,
+        )
+
     private val node = File(FastChargeConfig.NODE)
 
     fun isSupported() = FastChargeConfig.NODE.isNotEmpty() && modes.isNotEmpty() && node.canWrite()
@@ -58,6 +74,8 @@ object FastCharge {
     fun setMode(context: Context, mode: String): Boolean {
         if (!write(mode)) return false
         PreferenceManager.getDefaultSharedPreferences(context).edit().putString(KEY, mode).apply()
+        TileService.requestListeningState(
+            context, ComponentName(context, FastChargeTileService::class.java))
         return true
     }
 

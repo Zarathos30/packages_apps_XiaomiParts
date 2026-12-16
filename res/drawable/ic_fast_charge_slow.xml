@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 zenin1504
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M4.5,7H16.5A2.5,2.5 0 0 1 19,9.5V14.5A2.5,2.5 0 0 1 16.5,17H4.5A2.5,2.5 0 0 1 2,14.5V9.5A2.5,2.5 0 0 1 4.5,7ZM5,9H16A1,1 0 0 1 17,10V14A1,1 0 0 1 16,15H5A1,1 0 0 1 4,14V10A1,1 0 0 1 5,9Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M21,10H21A1,1 0 0 1 22,11V13A1,1 0 0 1 21,14H21A1,1 0 0 1 20,13V11A1,1 0 0 1 21,10Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M6.25,10.5H8.25A0.75,0.75 0 0 1 9.0,11.25V12.75A0.75,0.75 0 0 1 8.25,13.5H6.25A0.75,0.75 0 0 1 5.5,12.75V11.25A0.75,0.75 0 0 1 6.25,10.5Z" />
+</vector>

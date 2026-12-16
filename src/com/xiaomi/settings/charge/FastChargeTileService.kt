@@ -5,6 +5,7 @@
 
 package com.xiaomi.settings.charge
 
+import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.xiaomi.settings.R
@@ -35,6 +36,7 @@ class FastChargeTileService : TileService() {
             val mode = FastCharge.currentMode(this)
             tile.state = if (mode == "none") Tile.STATE_INACTIVE else Tile.STATE_ACTIVE
             tile.subtitle = getString(FastCharge.labels.getValue(mode))
+            tile.icon = Icon.createWithResource(this, FastCharge.icons.getValue(mode))
         }
         tile.label = getString(R.string.fast_charge_title)
         tile.updateTile()
