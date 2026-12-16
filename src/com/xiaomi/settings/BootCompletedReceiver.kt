@@ -15,6 +15,7 @@ import android.view.Display.HdrCapabilities
 import com.xiaomi.settings.charge.ChargeLimit
 import com.xiaomi.settings.charge.FastCharge
 import com.xiaomi.settings.gamemode.GameModeService
+import com.xiaomi.settings.kprofiles.KProfiles
 
 class BootCompletedReceiver : BroadcastReceiver() {
 
@@ -35,6 +36,9 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // FastCharge
         FastCharge.apply(context)
+
+        // KProfiles
+        KProfiles.restore(context)
 
         // Dolby Vision is left out: the display stack built from source doesn't load libdolbyclstc
         context.getSystemService(DisplayManager::class.java).overrideHdrTypes(
