@@ -3,6 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+PRODUCT_SOONG_NAMESPACES += \
+    packages/apps/XiaomiParts
+
 PRODUCT_PACKAGES += \
     XiaomiParts
 

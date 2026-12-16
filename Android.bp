@@ -3,6 +3,12 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+soong_namespace {
+    imports: [
+        "device/xiaomi/onyx",
+    ],
+}
+
 android_app {
     name: "XiaomiParts",
     certificate: "platform",
@@ -21,7 +27,7 @@ android_app {
         "androidx.core_core",
         "androidx.preference_preference",
         "org.lineageos.settings.resources",
-        "//device/xiaomi/onyx:vendor.xiaomi.hw.touchfeature-V1-java",
+        "vendor.xiaomi.hw.touchfeature-V1-java",
     ],
 }
 
