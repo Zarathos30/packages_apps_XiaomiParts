@@ -3,11 +3,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+PARTS_PATH := packages/apps/XiaomiParts
+
 PRODUCT_SOONG_NAMESPACES += \
-    packages/apps/XiaomiParts
+    $(PARTS_PATH)
 
 PRODUCT_PACKAGES += \
     XiaomiParts
+
+include $(PARTS_PATH)/sepolicy/SEPolicy.mk
 
 # FastCharge
 $(call soong_config_set,xiaomi_parts,fast_charge_node,/sys/devices/platform/soc/soc:mca_strategy_quick_charge/mode_enable)
