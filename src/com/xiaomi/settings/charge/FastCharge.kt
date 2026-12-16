@@ -8,6 +8,7 @@ package com.xiaomi.settings.charge
 import android.content.Context
 import android.util.Log
 import androidx.preference.PreferenceManager
+import com.xiaomi.settings.R
 import java.io.File
 import java.io.IOException
 
@@ -31,17 +32,33 @@ object FastCharge {
             .filter { it.second.isNotEmpty() }
             .map { it.first }
 
+    val labels =
+        mapOf(
+            "none" to R.string.fast_charge_none,
+            "fast_charge" to R.string.fast_charge_fast_charge,
+            "super_fast_charge" to R.string.fast_charge_super_fast_charge,
+        )
+
     private val node = File(FastChargeConfig.NODE)
 
     fun isSupported() = FastChargeConfig.NODE.isNotEmpty() && modes.isNotEmpty() && node.canWrite()
 
     fun defaultMode() = modes.last()
 
+    fun currentMode(context: Context) =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getString(KEY, null)
+            ?.takeIf { it in modes } ?: defaultMode()
+
     fun apply(context: Context) {
         if (!isSupported()) return
-        val mode =
-            PreferenceManager.getDefaultSharedPreferences(context).getString(KEY, null)
-        write(mode?.takeIf { it in modes } ?: defaultMode())
+        write(currentMode(context))
+    }
+
+    fun setMode(context: Context, mode: String): Boolean {
+        if (!write(mode)) return false
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putString(KEY, mode).apply()
+        return true
     }
 
     fun write(mode: String): Boolean {
