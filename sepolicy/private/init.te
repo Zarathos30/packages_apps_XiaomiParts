@@ -1,0 +1,2 @@
+allow init sysfs_smart_charge:file setattr;
+allow init sysfs_fast_charge:file setattr;
