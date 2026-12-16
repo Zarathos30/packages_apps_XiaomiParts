@@ -20,7 +20,6 @@ object KProfiles {
     private const val TAG = "KProfiles"
 
     private const val MODE_NODE = "/sys/kernel/kprofiles/kp_mode"
-    private const val AUTO_NODE = "/sys/module/kprofiles/parameters/auto_kp"
 
     const val KEY_MODE = "kprofiles_modes"
     const val KEY_AUTO = "kprofiles_auto"
@@ -51,12 +50,13 @@ object KProfiles {
     val isSupported: Boolean
         get() = File(MODE_NODE).exists()
 
+    // The kernel's auto_kp no longer follows the screen, so auto mode is done here instead
     val isAutoSupported: Boolean
-        get() = File(AUTO_NODE).exists()
+        get() = isSupported
 
     fun readMode() = Mode.of(read(MODE_NODE))
 
-    fun readAuto() = read(AUTO_NODE)?.trim() == "Y"
+    fun readAuto(context: Context) = prefs(context).getBoolean(KEY_AUTO, false)
 
     fun setMode(context: Context, mode: Mode): Boolean {
         if (!write(MODE_NODE, mode.value)) return false
@@ -67,16 +67,26 @@ object KProfiles {
         return true
     }
 
-    fun setAuto(enabled: Boolean) = write(AUTO_NODE, if (enabled) "Y" else "N")
+    fun setAuto(context: Context, enabled: Boolean): Boolean {
+        KProfilesAutoService.setEnabled(context, enabled)
+        return true
+    }
 
     /** Applies the saved mode and auto state, or the overlay default mode on first boot. */
     fun restore(context: Context) {
-        val prefs = prefs(context)
-        if (isAutoSupported) setAuto(prefs.getBoolean(KEY_AUTO, false))
-        if (isSupported) {
-            val default = context.resources.getInteger(R.integer.kprofiles_modes_default).toString()
-            write(MODE_NODE, Mode.of(prefs.getString(KEY_MODE, default)).value)
-        }
+        if (!isSupported) return
+        write(MODE_NODE, savedMode(context).value)
+        if (readAuto(context)) KProfilesAutoService.setEnabled(context, true)
+    }
+
+    /** Battery mode while the screen is off, without touching the saved mode. */
+    fun onScreenOff() = write(MODE_NODE, Mode.BATTERY.value)
+
+    fun onScreenOn(context: Context) = write(MODE_NODE, savedMode(context).value)
+
+    private fun savedMode(context: Context): Mode {
+        val default = context.resources.getInteger(R.integer.kprofiles_modes_default).toString()
+        return Mode.of(prefs(context).getString(KEY_MODE, default))
     }
 
     private fun prefs(context: Context) = PreferenceManager.getDefaultSharedPreferences(context)

@@ -98,6 +98,10 @@
                 android:value="true" />
         </service>
 
+        <service
+            android:name=".kprofiles.KProfilesAutoService"
+            android:exported="false" />
+
         <!-- Game mode -->
         <activity
             android:name=".gamemode.ui.GameModeActivity"

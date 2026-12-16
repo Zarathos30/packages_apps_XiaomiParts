@@ -70,7 +70,7 @@ class KProfilesFragment :
                 summary = getString(R.string.kprofiles_auto_summary)
                 isIconSpaceReserved = false
                 isEnabled = KProfiles.isAutoSupported
-                setOnPreferenceChangeListener { _, value -> KProfiles.setAuto(value as Boolean) }
+                setOnPreferenceChangeListener { _, value -> KProfiles.setAuto(context, value as Boolean) }
             }
         screen.addPreference(autoSwitch)
 
@@ -103,7 +103,7 @@ class KProfilesFragment :
 
     private fun refresh() {
         if (KProfiles.isSupported) select(KProfiles.readMode())
-        if (KProfiles.isAutoSupported) autoSwitch.isChecked = KProfiles.readAuto()
+        if (KProfiles.isAutoSupported) autoSwitch.isChecked = KProfiles.readAuto(requireContext())
     }
 
     private fun select(mode: Mode) {
