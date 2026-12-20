@@ -12,6 +12,7 @@ regular Settings app, so there is no separate launcher icon.
 | FastCharge | Battery | Slow, Fast or Super Fast wired charging, plus a Quick Settings tile |
 | KProfiles | Battery | Battery, Balanced or Performance kernel profile, an Auto mode that switches to Battery while the screen is off, and a Quick Settings tile |
 | Game mode | Apps | Per-game touch tuning, 480 Hz touch reporting and bypass charging, through the Xiaomi touchfeature HAL |
+| Three-finger screenshot | Gestures | Swipe down with three fingers to take a screenshot, through an input gesture monitor |
 | Touch tools | Game mode | Touch sampling test and the current touch controller values |
 
 Settings are restored at boot by `BootCompletedReceiver`.

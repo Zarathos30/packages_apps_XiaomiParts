@@ -15,6 +15,7 @@ import android.view.Display.HdrCapabilities
 import com.xiaomi.settings.charge.ChargeLimit
 import com.xiaomi.settings.charge.FastCharge
 import com.xiaomi.settings.gamemode.GameModeService
+import com.xiaomi.settings.gestures.ThreeFingerScreenshot
 import com.xiaomi.settings.kprofiles.KProfiles
 
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -52,6 +53,9 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // Game mode
         GameModeService.startService(context)
+
+        // Three-finger screenshot
+        ThreeFingerScreenshot.apply(context)
     }
 
     companion object {

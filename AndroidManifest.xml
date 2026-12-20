@@ -102,6 +102,22 @@
             android:name=".kprofiles.KProfilesAutoService"
             android:exported="false" />
 
+        <!-- Three-finger screenshot -->
+        <activity
+            android:name=".gestures.ThreeFingerScreenshotActivity"
+            android:exported="true"
+            android:label="@string/three_finger_screenshot_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/three_finger_screenshot_summary" />
+        </activity>
+
         <!-- Game mode -->
         <activity
             android:name=".gamemode.ui.GameModeActivity"

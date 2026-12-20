@@ -27,6 +27,12 @@
     <string name="fast_charge_fast_charge_summary">Fast charging without the top speed, for less heat</string>
     <string name="fast_charge_super_fast_charge_summary">Full speed, up to 90 W</string>
 
+    <!-- Three-finger screenshot -->
+    <string name="three_finger_screenshot_title">Three-finger screenshot</string>
+    <string name="three_finger_screenshot_summary">Swipe down with three fingers to take a screenshot</string>
+    <string name="three_finger_screenshot_intro">Swipe down on the screen with three fingers at once to take a screenshot. Turn it off if an app or game uses three-finger gestures.</string>
+    <string name="three_finger_screenshot_switch_title">Use three-finger screenshot</string>
+
     <!-- Game mode -->
     <string name="game_mode_title">Game mode</string>
     <string name="game_mode_settings_summary">Faster, tunable touch for games</string>
