@@ -30,7 +30,7 @@
     <!-- Three-finger screenshot -->
     <string name="three_finger_screenshot_title">Three-finger screenshot</string>
     <string name="three_finger_screenshot_summary">Swipe down with three fingers to take a screenshot</string>
-    <string name="three_finger_screenshot_intro">Swipe down on the screen with three fingers at once to take a screenshot. Turn it off if an app or game uses three-finger gestures.</string>
+    <string name="three_finger_screenshot_intro">Swipe down on the screen with three fingers at once to take a screenshot after 3 seconds. Turn it off if an app or game uses three-finger gestures.</string>
     <string name="three_finger_screenshot_switch_title">Use three-finger screenshot</string>
 
     <!-- Game mode -->

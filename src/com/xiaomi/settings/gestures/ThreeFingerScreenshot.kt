@@ -54,6 +54,9 @@ object ThreeFingerScreenshot {
         private val thread = HandlerThread(TAG).apply { start() }
         private val handler = Handler(thread.looper)
         private val screenshotHelper = ScreenshotHelper(context)
+        private val takeScreenshot = Runnable {
+            screenshotHelper.takeScreenshot(SCREENSHOT_VENDOR_GESTURE, handler, null)
+        }
         private val minDistance = TRIGGER_DP * context.resources.displayMetrics.density
         private val inputMonitor =
             InputManagerGlobal.getInstance().monitorGestureInput(TAG, Display.DEFAULT_DISPLAY)
@@ -100,7 +103,8 @@ object ThreeFingerScreenshot {
                         startY = null
                         triggered = true
                         inputMonitor.pilferPointers()
-                        screenshotHelper.takeScreenshot(SCREENSHOT_VENDOR_GESTURE, handler, null)
+                        handler.removeCallbacks(takeScreenshot)
+                        handler.postDelayed(takeScreenshot, SCREENSHOT_DELAY_MS)
                     }
                 }
                 // A finger lifted or the gesture was cancelled.
@@ -122,6 +126,7 @@ object ThreeFingerScreenshot {
     private const val TRIGGER_DP = 48f
     // All three fingers must land within this time of the first one.
     private const val MAX_DOWN_DELAY_MS = 300L
+    private const val SCREENSHOT_DELAY_MS = 3000L
     // WindowManager.ScreenshotSource.SCREENSHOT_VENDOR_GESTURE (a Java annotation constant).
     private const val SCREENSHOT_VENDOR_GESTURE = 6
 }
